@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fallingforyou ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #090909;
+    color: #f5e8ed;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+.artist {
+    color: #c58b9e;
+    letter-spacing: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+button {
+    margin: 30px 0;
+    padding: 13px 28px;
+    border: 1px solid #c58b9e;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c58b9e;
+    color: black;
+}
+
+.lyrics {
+    margin-top: 40px;
+    line-height: 2.2;
+    font-size: 17px;
+    white-space: pre-line;
+    color: #e4cbd3;
+}
+
+.line {
+    opacity: 0;
+    animation: appear 1.5s forwards;
+}
+
+@keyframes appear {
+    to { opacity: 1; }
+}
+
+footer {
+    margin-top: 70px;
+    color: #956879;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>fallingforyou ♡</h1>
+    <p class="artist">THE 1975</p>
+
+    <button onclick="playSong()">PLAY SONG ♡</button>
+
+    <audio id="song" src="song.mp3"></audio>
+
+    <div class="lyrics" id="lyrics"></div>
+
+    <footer>
+        made with a little feeling ♡
+    </footer>
+
+</div>
+
+<script>
+const lyrics = `What time you coming out?
+We started losing light
+I'll never make it right
+If you don't wander off
+I'm so excited for the night
+All we need's my bike and your enormous house
+You said some day we might
+When I'm closer to your height,
+Till then we'll knock around and see
+If you're all I need
+
+Don't you see me I
+I think I'm falling, I'm falling for you
+And don't you need me I
+I think I'm falling, I'm falling for you
+On this night, and in this light
+I think I'm falling (I think I'm falling), I'm falling for you
+And maybe you, change your mind
+(I think I'm falling, I think I'm falling)
+
+I'm caught on your coat again
+You said, "Oh no, it's fine"
+I read between the lines and touched your leg again (again)
+I'll take it one day at a time
+Soon you will be mine, oh, but I want you now (I want you now)
+When the smoke is in your eyes, you look so alive
+Do you fancy sitting down with me maybe
+'Cause you're all I need
+
+According to your heart
+My place is not deliberate
+Feeling of your arms
+I don't want to be your friend, I want to kiss your neck
+
+Don't you see me I
+I think I'm falling, I'm falling for you
+And don't you need me I
+I think I'm falling, I'm falling for you
+On this night, and in this light
+I think I'm falling (I think I'm falling), I'm falling for you
+And maybe you, change your mind`;
+
+const lyricsContainer = document.getElementById("lyrics");
+
+lyrics.split("\n").forEach((line, index) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = line || " ";
+    paragraph.className = "line";
+    paragraph.style.animationDelay = (index * 0.35) + "s";
+    lyricsContainer.appendChild(paragraph);
+});
+
+function playSong() {
+    const song = document.getElementById("song");
+    song.play();
+}
+</script>
+
+</body>
+</html>
